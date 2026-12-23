@@ -87,15 +87,22 @@ jobs:
           SH
           cat emu-test.sh
 
+      - name: KVM check
+        if: steps.build.outcome == 'success'
+        run: |
+          ls -l /dev/kvm || echo "NO /dev/kvm"
+          grep -c -E 'vmx|svm' /proc/cpuinfo || true
+
       - name: Emulator launch test
         if: steps.build.outcome == 'success'
         uses: reactivecircus/android-emulator-runner@v2
         with:
-          api-level: 33
-          target: google_apis
+          api-level: 30
+          target: default
           arch: x86_64
           disable-animations: true
-          emulator-options: -no-snapshot -no-boot-anim -gpu swiftshader_indirect
+          emulator-boot-timeout: 1500
+          emulator-options: -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect
           script: bash emu-test.sh
 
       - name: Upload artifact
