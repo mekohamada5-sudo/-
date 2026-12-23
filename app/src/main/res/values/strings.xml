@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ميديا برو</string>
+    <string name="app_subtitle">مركز تحميل الوسائط المتقدم</string>
+
+    <!-- Navigation -->
+    <string name="nav_home">الرئيسية</string>
+    <string name="nav_queue">التحميلات</string>
+    <string name="nav_library">المكتبة</string>
+    <string name="nav_settings">الإعدادات</string>
+
+    <!-- Home -->
+    <string name="home_hero_title">حمّل وسائطك بأعلى جودة</string>
+    <string name="home_hero_subtitle">يوتيوب، إنستغرام، فيسبوك، إكس، بنترست والروابط المباشرة</string>
+    <string name="url_input_label">الرابط</string>
+    <string name="url_input_placeholder">الصق رابط الفيديو أو الصورة هنا...</string>
+    <string name="action_paste">لصق</string>
+    <string name="action_clear">مسح</string>
+    <string name="action_analyze">فحص الرابط</string>
+    <string name="action_analyzing">جاري التحليل...</string>
+    <string name="supported_platforms">المنصات المدعومة</string>
+    <string name="recent_downloads">أحدث التحميلات</string>
+    <string name="see_all">عرض الكل</string>
+    <string name="quick_engine_banner">محرك الاستخراج المتقدم غير مفعّل — اربط خادم Cobalt لتحميل جميع جودات الفيديو</string>
+    <string name="quick_engine_connected">خادم الاستخراج متصل وجاهز لجميع الجودات</string>
+    <string name="configure_engine">إعداد المحرك</string>
+    <string name="clipboard_detected_title">تم اكتشاف رابط في الحافظة</string>
+    <string name="clipboard_analyze_now">تحليل الآن</string>
+
+    <!-- Analysis & Quality Picker -->
+    <string name="analysis_result_title">نتائج الفحص</string>
+    <string name="analysis_choose_quality">اختر الجودة والصيغة</string>
+    <string name="download_selected">بدء التحميل</string>
+    <string name="download_all">تحميل الكل</string>
+    <string name="open_in_browser">فتح في المتصفح</string>
+    <string name="copy_link">نسخ الرابط</string>
+    <string name="copied_to_clipboard">تم نسخ الرابط</string>
+    <string name="invalid_url_error">يرجى إدخال رابط صحيح يبدأ بـ http أو https</string>
+    <string name="wifi_only_warning">التحميل مقيد بشبكة Wi-Fi فقط حسب إعداداتك</string>
+    <string name="download_queued_toast">تمت الإضافة إلى قائمة التحميلات</string>
+    <string name="duplicate_warning">تم تحميل هذا العنصر مسبقاً (يمكنك تعطيل هذا من الإعدادات)</string>
+    <string name="filter_all">الكل</string>
+    <string name="filter_video">فيديو</string>
+    <string name="filter_image">صور</string>
+    <string name="filter_audio">صوت</string>
+
+    <!-- Queue -->
+    <string name="queue_title">إدارة التحميلات</string>
+    <string name="queue_empty_title">لا توجد تحميلات نشطة</string>
+    <string name="queue_empty_subtitle">الصق أي رابط في الصفحة الرئيسية للبدء فوراً أو شارك الرابط مباشرة من تطبيقات التواصل</string>
+    <string name="action_pause">إيقاف مؤقت</string>
+    <string name="action_resume">استئناف</string>
+    <string name="action_cancel">إلغاء</string>
+    <string name="action_retry">إعادة المحاولة</string>
+    <string name="action_pause_all">إيقاف الكل</string>
+    <string name="action_resume_all">استئناف الكل</string>
+    <string name="action_clear_failed">مسح الفاشلة</string>
+    <string name="status_queued">في الانتظار</string>
+    <string name="status_downloading">جاري التحميل</string>
+    <string name="status_paused">متوقف مؤقتاً</string>
+    <string name="status_completed">مكتمل</string>
+    <string name="status_failed">فشل التحميل</string>
+
+    <!-- Library -->
+    <string name="library_title">مكتبة الوسائط</string>
+    <string name="library_search_hint">ابحث بالعنوان أو المنصة...</string>
+    <string name="library_empty_title">مكتبتك فارغة حالياً</string>
+    <string name="library_empty_subtitle">جميع الصور والفيديوهات والصوتيات التي تحمّلها ستظهر هنا منظمة وسهلة الوصول</string>
+    <string name="action_open">فتح</string>
+    <string name="action_share">مشاركة</string>
+    <string name="action_delete">حذف</string>
+    <string name="action_redownload">إعادة التحميل</string>
+    <string name="delete_confirm_title">حذف العنصر</string>
+    <string name="delete_confirm_message">هل تريد حذف هذا السجل فقط أم حذف الملف أيضاً من جهازك؟</string>
+    <string name="delete_record_only">حذف السجل فقط</string>
+    <string name="delete_with_file">حذف السجل والملف</string>
+    <string name="library_no_match">لا توجد نتائج مطابقة للبحث أو الفلتر الحالي</string>
+
+    <!-- Settings -->
+    <string name="settings_title">الإعدادات المتقدمة</string>
+    <string name="section_quality">الجودة والوسائط</string>
+    <string name="section_network">الشبكة والأداء</string>
+    <string name="section_storage">التخزين وتنظيم الملفات</string>
+    <string name="section_engine">محرك الاستخراج والربط</string>
+    <string name="section_appearance">المظهر والتجربة</string>
+    <string name="section_about">حول التطبيق</string>
+    <string name="settings_reset">استعادة الافتراضي</string>
+    <string name="settings_reset_done">تمت استعادة الإعدادات الافتراضية</string>
+    <string name="test_connection">اختبار الاتصال</string>
+    <string name="save_endpoint">حفظ الخادم</string>
+
+    <!-- Notifications -->
+    <string name="notif_channel_name">إشعارات التحميل</string>
+    <string name="notif_channel_desc">يعرض إشعارات عند اكتمال أو فشل تحميل الوسائط</string>
+    <string name="notif_completed_title">اكتمل التحميل</string>
+    <string name="notif_failed_title">تعذر إكمال التحميل</string>
+</resources>

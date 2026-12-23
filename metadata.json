@@ -1,0 +1,6 @@
+{
+  "name": "ميديا برو",
+  "description": "تطبيق احترافي لتحميل الصور والفيديوهات من يوتيوب وإنستغرام وفيسبوك وإكس وبنترست وغيرها بجودات متعددة وإعدادات متقدمة",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
