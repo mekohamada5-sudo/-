@@ -25,11 +25,7 @@ jobs:
           set +e
           echo "ANDROID_HOME=$ANDROID_HOME"
           yes | sdkmanager --licenses >/dev/null 2>&1
-          echo "--- available platforms ---"
           sdkmanager --list 2>/dev/null | grep -E 'platforms;android-3[4-9]' | sort -u | head -20
-          echo "--- available build-tools ---"
-          sdkmanager --list 2>/dev/null | grep -E 'build-tools;3[4-9]' | sort -u | tail -10
-          echo "--- installing ---"
           sdkmanager "platform-tools" "platforms;android-37" "build-tools;37.0.0" 2>&1 | tail -15
           echo "sdkmanager-exit=$?"
 
@@ -38,9 +34,9 @@ jobs:
           keytool -genkeypair -keystore debug.keystore -storepass android -keypass android \
             -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 10000 \
             -dname "CN=Android Debug,O=Android,C=US"
-          ls -la debug.keystore
 
       - name: Build debug APK
+        id: build
         run: |
           set +e
           ./gradlew --version > build.log 2>&1
@@ -48,14 +44,68 @@ jobs:
           code=$?
           echo "gradle-exit=$code" >> build.log
           tail -n 120 build.log
-          exit 0
+          exit $code
+
+      - name: APK badging
+        if: steps.build.outcome == 'success'
+        run: |
+          mkdir -p artifacts
+          BT=$(ls "$ANDROID_HOME/build-tools" | sort -V | tail -1)
+          echo "build-tools: $BT"
+          "$ANDROID_HOME/build-tools/$BT/aapt2" dump badging app/build/outputs/apk/debug/app-debug.apk > artifacts/badging.txt 2>&1 || true
+          cat artifacts/badging.txt | head -40
+
+      - name: Write emulator test script
+        if: steps.build.outcome == 'success'
+        run: |
+          mkdir -p artifacts
+          cat > emu-test.sh <<'SH'
+          set +e
+          PKG=com.aistudio.mediapro.qzvknr
+          R=artifacts/test-report.txt
+          echo "== install ==" >> $R
+          adb install -r app/build/outputs/apk/debug/app-debug.apk >> $R 2>&1
+          echo "install-exit=$?" >> $R
+          echo "== launch ==" >> $R
+          adb shell am start -W -n $PKG/com.example.MainActivity >> $R 2>&1
+          sleep 12
+          adb shell screencap -p /sdcard/shot1.png
+          adb pull /sdcard/shot1.png artifacts/app-home.png >> $R 2>&1
+          echo "== pid after launch ==" >> $R
+          adb shell pidof $PKG >> $R 2>&1
+          echo "== share intent with a youtube link ==" >> $R
+          adb shell am start -a android.intent.action.SEND -t text/plain --es android.intent.extra.TEXT "https://www.youtube.com/watch?v=dQw4w9WgXcQ" -n $PKG/com.example.MainActivity >> $R 2>&1
+          sleep 15
+          adb shell screencap -p /sdcard/shot2.png
+          adb pull /sdcard/shot2.png artifacts/app-after-link.png >> $R 2>&1
+          echo "== pid after link ==" >> $R
+          adb shell pidof $PKG >> $R 2>&1
+          echo "== crash buffer ==" >> $R
+          adb logcat -d -b crash >> $R 2>&1
+          echo "== app log tail ==" >> $R
+          adb logcat -d -t 200 | grep -iE "mediapro|com.aistudio|AndroidRuntime|okhttp" >> $R 2>&1
+          SH
+          cat emu-test.sh
+
+      - name: Emulator launch test
+        if: steps.build.outcome == 'success'
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 33
+          target: google_apis
+          arch: x86_64
+          disable-animations: true
+          emulator-options: -no-snapshot -no-boot-anim -gpu swiftshader_indirect
+          script: bash emu-test.sh
 
       - name: Upload artifact
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: mediapro-debug-apk
-          path: app/build/outputs/apk/debug/*.apk
+          path: |
+            app/build/outputs/apk/debug/*.apk
+            artifacts/*
           if-no-files-found: ignore
 
       - name: Publish result to builds branch
@@ -67,6 +117,9 @@ jobs:
           ls -la app/build/outputs/apk/debug/ >> /tmp/pub/dist/build.log 2>&1
           for f in app/build/outputs/apk/debug/*.apk; do
             if [ -f "$f" ]; then cp "$f" /tmp/pub/dist/MediaPro-debug.apk; fi
+          done
+          for f in artifacts/*; do
+            if [ -f "$f" ]; then cp "$f" /tmp/pub/dist/; fi
           done
           ls -la /tmp/pub/dist
           cd /tmp/pub
